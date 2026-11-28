@@ -6,6 +6,8 @@ This project connects [Rift Wizard 3](https://store.steampowered.com/app/4366330
 In an Archipelago game (a "multiworld"), the items of all players are mixed. You find items for other
 players in your game. Other players find your items in their games.
 
+**Steam Workshop:** <https://steamcommunity.com/sharedfiles/filedetails/?id=3847645568>
+
 This project is not an official product of the Rift Wizard 3 developer or of the Archipelago team.
 
 ## Contents
@@ -104,7 +106,9 @@ You need:
 
 ### Install the mod (each player)
 
-From the Steam Workshop: subscribe to the mod, then do steps 6 to 9 below.
+From the Steam Workshop: subscribe to the
+[mod on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847645568), then do
+steps 6 to 9 below.
 
 Manual installation:
 
