@@ -1,0 +1,38 @@
+# Example player file for Rift Wizard 3. Copy it into Archipelago's Players folder and edit.
+name: Wizard
+game: Rift Wizard 3
+description: Rift Wizard 3 example settings
+
+Rift Wizard 3:
+  # Realm you must clear to finish. 21 = defeat the final boss (full game). 5-20 = shorter game.
+  goal_realm: 21
+
+  # Game modes you must clear the goal realm in. You need a win in EVERY mode listed.
+  # Normal = the regular game. The rest are the trials from New Game -> Trials:
+  #   Limited Spellbook, Improviser, Pyromancer, Electromancer, Cryomancer, Necromancer, Phytomancer,
+  #   Manamancer, Sanctumancer, Ferromancer, Hemomancer, Oner, Amnesiac, Wild Magic, Blood Rites, Flawless,
+  #   Artificer, Scavenger, Adventuring Party, Chronomancer, Vanguard, Mordred's Vengeance
+  # Example: required_modes: [Normal, Oner, Flawless]
+  required_modes: [Normal]
+
+  # Hard gates: number of Progressive Rift Keys (0-5). 0 = no gates, only soft logic.
+  realm_keys: 0
+
+  # relaxed / normal / strict: how big an arsenal the logic expects before deeper realms.
+  logic_difficulty: normal
+
+  # --- What counts as a check ---
+  spell_sanity: true              # learning each spell for the first time (186)
+  bestiary: common_and_elite      # off / common (177) / common_and_elite (235) / all (363)
+  craft_sanity: false             # crafting each piece of equipment for the first time (365)
+  milestones: full                # off / reduced (~125) / full (~240)
+
+  # --- What is locked behind items ---
+  upgrade_unlocks: per_spell      # unlocked / per_spell (186 items) / individual (747 items)
+  blueprint_unlocks: individual   # unlocked / by_school (20 items) / individual (365 items)
+  starting_blueprints: 20         # random blueprints you start with (individual mode)
+
+  # --- Extras ---
+  permanent_bonuses: true         # Starting SP +1 / Starting Max HP +10 items
+  trap_percentage: 10             # share of filler replaced by traps
+  death_link: false

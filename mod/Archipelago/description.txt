@@ -1,0 +1,5 @@
+Archipelago multiworld randomizer client.
+
+Only tier 1 spells are in the spellbook at first. Every other spell, every spell upgrade and every equipment blueprint is an item found in the multiworld. Clearing realms, learning spells, slaying new monsters and reaching milestones send checks.
+
+Press F8 in game to enter the server address and slot name.

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dist/Grey.yaml
+ap_config.json
+ap_log.txt
+saves/
+cache/
