@@ -104,6 +104,10 @@ You need:
 
 ### Install the mod (each player)
 
+From the Steam Workshop: subscribe to the mod, then do steps 6 to 9 below.
+
+Manual installation:
+
 1. Download `RW3-Archipelago-mod.zip` from the [`dist`](dist) folder.
 2. Open the Rift Wizard 3 folder. In Steam: right-click the game, then **Manage**, then **Browse local files**.
 3. Open the `mods` folder.
@@ -208,13 +212,17 @@ The modes for `required_modes` are: `Normal`, `Limited Spellbook`, `Improviser`,
 | The connection fails. | Examine the address and the port. Make sure that the player name is the same as in the yaml file, with the same capital letters. |
 | All spells are available. | You started the run before you connected. Start a new run. |
 | An item or a check has the wrong name. | The game got an update. Refer to [After a game update](#after-a-game-update). |
-| You need more data about an error. | Read `mods/Archipelago/ap_log.txt`. |
+| You need more data about an error. | Read `mod_data/Archipelago/ap_log.txt` in the game folder. |
 
-The mod keeps its data in the `mods/Archipelago` folder:
+The mod keeps its data in the `mod_data/Archipelago` folder, in the game folder (next to `RiftWizard3.exe`):
 
 - `ap_config.json`: the connection data.
 - `saves/`: your progress for each multiworld and each player name.
 - `ap_log.txt`: the log.
+
+The mod does not keep data in its own folder. Thus a mod update does not delete your progress. Older
+versions of the mod kept the data in `mods/Archipelago`. The new version copies that data to
+`mod_data/Archipelago` the first time that it starts. It does not delete the old files.
 
 ## For developers
 
@@ -226,6 +234,16 @@ The mod keeps its data in the `mods/Archipelago` folder:
 | `mod/Archipelago/` | The source of the mod. `Archipelago.py` connects to the functions of the game. `ap_net.py` is a websocket client and an Archipelago client that uses only the Python standard library. |
 | `tools/` | The build scripts. |
 | `dist/` | The files for players. |
+
+### Upload to the Steam Workshop
+
+1. Run `py tools/build.py`. The script also writes a clean mod folder to `workshop/Archipelago`.
+2. Copy `workshop/Archipelago` into the `mods` folder of the game. Replace the folder that is there. The mod
+   folder must contain only the mod files and `preview.png`. Your data is in `mod_data`, so it is safe.
+3. Start the game through Steam. Open **Mods**, then **Upload Mod**, then select **Archipelago**.
+4. The first upload makes a private item and writes `workshop_item_id.txt` into the mod folder. Copy this file
+   to `mod/Archipelago` in this project. Then the next upload updates the same item.
+5. On the Workshop page, set the title, the description and the visibility.
 
 ### Build
 

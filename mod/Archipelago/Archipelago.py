@@ -35,10 +35,60 @@ except Exception:
 	ap_net = importlib.util.module_from_spec(_spec)
 	_spec.loader.exec_module(ap_net)
 
-CONFIG_PATH = os.path.join(MOD_DIR, "ap_config.json")
-SAVE_DIR = os.path.join(MOD_DIR, "saves")
-CACHE_DIR = os.path.join(MOD_DIR, "cache")
-LOG_PATH = os.path.join(MOD_DIR, "ap_log.txt")
+def find_data_dir():
+	"""Settings and progress live in <game folder>/mod_data/Archipelago, never in the mod folder itself.
+
+	A Steam Workshop copy of the mod sits in Steam's download folder, which Steam may replace on every
+	update, and a mod folder that holds no personal data is also safe to upload as it is.
+	"""
+	if getattr(sys, "frozen", False):
+		game_dir = os.path.dirname(os.path.abspath(sys.executable))
+	else:
+		main = sys.modules.get("__main__")
+		main_file = getattr(main, "__file__", None)
+		game_dir = os.path.dirname(os.path.abspath(main_file)) if main_file else os.getcwd()
+	return os.path.join(game_dir, "mod_data", "Archipelago")
+
+
+DATA_DIR = find_data_dir()
+CONFIG_PATH = os.path.join(DATA_DIR, "ap_config.json")
+SAVE_DIR = os.path.join(DATA_DIR, "saves")
+CACHE_DIR = os.path.join(DATA_DIR, "cache")
+LOG_PATH = os.path.join(DATA_DIR, "ap_log.txt")
+
+
+def migrate_old_data():
+	"""Copy settings, saves and cache from where older versions kept them (inside the mod folder).
+
+	Files are copied, not moved, and nothing that already exists in the new place is overwritten.
+	Returns the list of copied paths, relative to the data folder.
+	"""
+	import shutil
+	copied = []
+	os.makedirs(DATA_DIR, exist_ok=True)
+	if os.path.normcase(os.path.abspath(MOD_DIR)) == os.path.normcase(os.path.abspath(DATA_DIR)): return copied
+	for name in ("ap_config.json", "saves", "cache"):
+		old = os.path.join(MOD_DIR, name)
+		new = os.path.join(DATA_DIR, name)
+		if os.path.isfile(old):
+			if not os.path.exists(new):
+				shutil.copy2(old, new)
+				copied.append(name)
+		elif os.path.isdir(old):
+			os.makedirs(new, exist_ok=True)
+			for entry in os.listdir(old):
+				src = os.path.join(old, entry)
+				dst = os.path.join(new, entry)
+				if os.path.isfile(src) and not os.path.exists(dst):
+					shutil.copy2(src, dst)
+					copied.append(name + "/" + entry)
+	return copied
+
+
+try:
+	MIGRATED = migrate_old_data()
+except Exception:
+	MIGRATED = ["failed: " + traceback.format_exc()]
 
 COLOR_INFO = (200, 200, 255)
 COLOR_GOOD = (120, 255, 140)
@@ -1143,6 +1193,8 @@ def start():
 	except Exception:
 		pass
 	log("---- Archipelago mod loading ----")
+	log("data folder %s" % DATA_DIR)
+	if MIGRATED: log("copied from the mod folder: %s" % ", ".join(MIGRATED))
 	AP.load_config()
 
 	last = AP.config.get("last_save")

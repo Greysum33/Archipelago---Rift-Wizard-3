@@ -24,6 +24,6 @@ Messages about items sent and received appear in the top left corner. The panel 
 
 ## Notes
 
-- Progress is stored in `mods/Archipelago/saves/` per multiworld seed and slot. You can keep playing if the
+- Progress is stored in `mod_data/Archipelago/saves/` (in the game folder) per multiworld seed and slot. You can keep playing if the
   connection drops; checks are sent when it comes back.
 - Runs started before connecting are not randomized. Start a new run after connecting for the first time.
